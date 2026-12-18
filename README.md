@@ -102,10 +102,10 @@ Launch the interactive assembler:
 
 ```bash
 # Linux / Ubuntu
-python3 QuRAM_assembly.py
+python3 QuRAM-assembly.py
 
 # Windows
-python QuRAM_assembly.py
+python QuRAM-assembly.py
 ```
 
 ### Step 1 — Provide the Reference Genome
