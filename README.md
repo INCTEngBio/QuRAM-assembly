@@ -8,21 +8,6 @@
 
 **QuRAM-assembly** is a standalone, disk-to-disk multi-target *in silico* genome assembler operating under the **hybrid QRAM (classical master–quantum slave)** paradigm. It ingests target coordinates directly from **QuRAM-search** reports (or manual input), performs automated reading-frame and ligation-junction homopolymer audits on modular 5-part synthetic DNA cassettes (`BioBloQu`), authenticates every genomic cut site with a shallow **9-qubit non-Clifford $\text{MCP}(\pi)$ phase-kickback validator**, and executes linear-time **$3' \to 5'$ reverse splicing** in constant classical memory without shifting upstream coordinates.
 
----
-
-## 🏗️ Architecture
-
-```mermaid
-flowchart LR
-    A[Reference Genome FASTA<br/>+ Targets / analysis_result.txt] -->|16-MB Blocks<br/>2&#40;Lmax-1&#41; Buffer| B[Classical Master<br/>Boundary-Safe Candidate Scan]
-    B -->|4-bp Chunks| C[9-Qubit Quantum Slave<br/>8 Data + 1 Ancilla MCP&#40;pi&#41;]
-    C -->|Confidence > 50%| D[Bio-Safety Audits<br/>CDS ORF + 5'/3' Homopolymer]
-    D -->|Descending Order| E[3' -> 5' Reverse Splicing<br/>Linear-Time O&#40;block_len&#41;]
-    E --> F[Final_Synthetic_Genome.fasta<br/>+ Validator .txt & .qasm]
-```
-
----
-
 ## ✨ Key Features
 
 * **Unlimited Disk-to-Disk Streaming ($O(1)$ RAM):** Processes arbitrarily large FASTA/TXT genomes in **16-MB blocks** with a $2(L_{\max} - 1)$ boundary overlap buffer and dynamic flush-cutoff expansion so boundary-spanning or overlapping targets are never truncated.
